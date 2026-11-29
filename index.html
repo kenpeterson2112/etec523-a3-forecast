@@ -293,6 +293,66 @@
     overflow-wrap: anywhere;
   }
   .refs li i { color: var(--ink); }
+
+  /* ---------- quick questions ---------- */
+
+  .qq {
+    margin-top: 22px;
+    border: 1px solid var(--line-hot);
+    border-left: 3px solid var(--cyan);
+    background: rgba(143, 214, 201, .06);
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .qq-tag, .qa-list .qa-q {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+  .qq-prompt { color: var(--ink); font-size: 16px; line-height: 1.45; }
+  .qq-input {
+    width: 100%;
+    min-height: 84px;
+    resize: vertical;
+    font: inherit;
+    font-size: 16px; /* 16px stops iOS zooming in on focus */
+    line-height: 1.45;
+    color: var(--ink);
+    background: var(--ground);
+    border: 1px solid var(--line-hot);
+    border-radius: 2px;
+    padding: 10px 12px;
+  }
+  .qq-input::placeholder { color: var(--muted); }
+  .qq-input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(143, 214, 201, .2); }
+
+  .qa-list { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .qa-list li { border: 1px solid var(--line); background: var(--panel); padding: 12px 14px; }
+  .qa-list .qa-q { display: block; margin-bottom: 6px; letter-spacing: .06em; text-transform: none; font-size: 12px; line-height: 1.45; }
+  .qa-list .qa-a { color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .qa-list .qa-empty { color: var(--muted); font-style: italic; }
+  .qa-actions { display: flex; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+  .qa-copy {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ground);
+    background: var(--amber);
+    border: 0;
+    border-radius: 2px;
+    padding: 10px 14px;
+    cursor: pointer;
+  }
+  .qa-copy:hover, .qa-copy:focus-visible { background: var(--cyan); outline: none; }
+  .qa-copy:disabled { opacity: .45; cursor: default; background: var(--amber); }
+  .qa-status { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .qa-note { margin-top: 12px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .thanks { margin-top: 22px; font-size: 19px; color: var(--ink); }
   .byline {
     font-family: var(--mono);
     font-size: 11.5px;
@@ -849,6 +909,11 @@
       <div class="cell"><span class="who">Sideline</span><figure class="cell-photo"><img src="images/sideline-tablet.jpg" width="900" height="1350" alt="A coach in a headset shows a football player data on a tablet on the sideline." loading="lazy" style="object-position: 50% 52%"><figcaption>Photo: <a href="https://www.pexels.com/photo/a-man-with-headphones-holding-a-tablet-beside-a-man-wearing-a-football-uniform-9539098/">Pexels</a></figcaption></figure><span class="what">Athlete telemetry reaches the coach or trainer, not the athlete. The data can be used to improve performance or prevent injury.</span></div>
       <div class="cell empty"><span class="who">Classroom</span><figure class="cell-photo"><img src="images/classroom-card.jpg" width="900" height="600" alt="A teacher gestures as she leads a discussion at the whiteboard, with students seated at desks in the foreground." loading="lazy"><figcaption>Photo: Allison Shelley for EDUimages, <a href="https://images.all4ed.org/teacher-leads-high-school-research-class/">CC BY-NC 4.0</a></figcaption></figure><span class="what">Nothing live. One adult, thirty learners, and whatever the adult can hold in their head.</span></div>
     </div>
+    <div class="qq">
+      <span class="qq-tag">Quick question</span>
+      <label class="qq-prompt" for="qq1">Were you aware of these ambient assistants? Are there others you can think of?</label>
+      <textarea id="qq1" class="qq-input" rows="3" placeholder="Type your answer here"></textarea>
+    </div>
   </section>
 
   <section data-sec="load">
@@ -884,6 +949,11 @@
         <div class="tags"><span class="tag">Highest privacy cost</span><span class="tag">Research only</span></div>
       </div>
     </div>
+    <div class="qq">
+      <span class="qq-tag">Quick question</span>
+      <label class="qq-prompt" for="qq2">Are there other data points you think could or should be tracked? Or is this already too much?</label>
+      <textarea id="qq2" class="qq-input" rows="3" placeholder="Type your answer here"></textarea>
+    </div>
   </section>
 
   <section data-sec="when">
@@ -905,15 +975,19 @@
 
   <section data-sec="trade">
     <span class="chan"><span class="num">CH 05</span></span>
-    <h2>The relief and the record are the same signal</h2>
-    <p><strong>[Your words here.]</strong> On-device processing protects students. It does nothing for teachers, because the metadata is the surveillance. A system can discard every second of audio and still produce a permanent record of how long you talked, where you stood, and who you never got to.</p>
-    <p>The union objection is not recording. It is continuous derived metrics about a professional, generated by a system that professional did not choose.</p>
+    <h2>The Double-Edged Sword</h2>
+    <p>On-device processing would protect students from external surveillance, but the same isn&rsquo;t true for teachers, because the metadata is the surveillance. A system can discard every second of audio and still produce a permanent record of how long you talked, where you stood, and who you never got to. This data, which the teacher would use in their class, could also be seen by admins who could potentially use it to indirectly observe an educator&rsquo;s activities in their classroom.</p>
+    <div class="qq">
+      <span class="qq-tag">Quick question</span>
+      <label class="qq-prompt" for="qq3">If you knew that your teaching was being tracked somehow, would this impact your teaching?</label>
+      <textarea id="qq3" class="qq-input" rows="3" placeholder="Type your answer here"></textarea>
+    </div>
   </section>
 
   <section id="reveal" data-sec="reveal">
     <span class="chan"><span class="num">CH 06</span></span>
     <h2>Your Analytics</h2>
-    <p>You were told at the top of this page that your actions would be tracked. Here is a basic readout of the actions that a simple webpage was able to track:</p>
+    <p>Remember when I said your actions would be tracked? Here is a readout of the actions that this relatively unsophisticated webpage was able to track:</p>
 
     <div class="panel-box">
       <div class="panel-head"><span>Session readout</span><span id="r-stamp">--</span></div>
@@ -941,27 +1015,52 @@
       </div>
     </div>
 
-    <p style="margin-top:18px"><strong>Notice what just happened there.</strong> Nobody measured your attention. A machine decided what attention looks like, named it, scored it out of 100, and showed you the number as though it were a fact about you. Those three words are my inventions. So are the formulas. That is the part worth worrying about, and it is the part that will arrive without anyone voting on it.</p>
+    <p style="margin-top:18px"><strong>Please consider:</strong> A machine tracked your actions, decided what attention, distraction, and engagement looked like, scored them out of 100, and then showed you the number as though it were a fact about you. Those three dimensions were my invention and so are the formulas used to calculate them, but they are inherently subjective and also confined to the results of a limited data set. This doesn&rsquo;t necessarily invalidate them, but it invites important questions about how to use this kind of data.</p>
 
-    <p class="integrity">INTEGRITY: everything above was computed in your browser. No network request, no storage, no analytics, no third-party fonts. Refresh and it is gone.</p>
+    <p class="integrity">NOTE: Everything above was computed in your browser. No network request, no storage, no analytics, no third-party fonts. If you refresh your browser it is all gone.</p>
+
+    <div class="qq">
+      <span class="qq-tag">Quick question</span>
+      <label class="qq-prompt" for="qq4">Now that you&rsquo;ve experienced your own activities being tracked and quantified, how do you think students would react to this? Would it impact their behaviour as learners?</label>
+      <textarea id="qq4" class="qq-input" rows="3" placeholder="Type your answer here"></textarea>
+    </div>
 
     <div class="turn">
       <span class="label">Imagine this in a Classroom</span>
-      <p>Imagine you could see this for a reading you assigned and for every student in the class. An ambient assistant could see which paragraphs your students moved through quickly, maybe too quickly, and which ones they stayed with. It could alert teachers if certain thresholds weren't met or were exceeded. Would you use it to send them back to the part they skipped?</p>
+      <p>Imagine you could see this data sourced from a reading you assigned to your class, with data presented for every individual student and totalled up for the whole class. An ambient assistant could see which sections your whole class or individual students moved through quickly, maybe too quickly, and which ones they stayed with a little longer. It could alert teachers if certain thresholds weren&rsquo;t met or were exceeded.</p>
+    </div>
+
+    <div class="qq">
+      <span class="qq-tag">Quick question</span>
+      <label class="qq-prompt" for="qq5">How would you use this data? Would it be helpful or distracting?</label>
+      <textarea id="qq5" class="qq-input" rows="3" placeholder="Type your answer here"></textarea>
     </div>
 
     <div class="turn">
       <span class="label">The Admin Layer</span>
-      <p>And now for the most uncomfortable question: imagine if a school principal could see the same data mapped to how you taught. Even if this was positioned as information to help support teachers or inform professional learning, would you be comfortable with this? Would the knowledge that your teaching was being surveilled impact your practice?</p>
+      <p>And now for an uncomfortable question: imagine if a school principal could see the same data but mapped to how you taught. Even if this was positioned as information to help support teachers or inform professional learning, this could raise serious ethical questions about privacy, surveillance and teacher professionalism.</p>
     </div>
   </section>
 
   <section data-sec="caveat">
     <span class="chan"><span class="num">CH 07</span></span>
-    <h2>This is a forecast, not an endorsement</h2>
-    <p>I personally believe that some version of an always-on classroom assistant is coming, and sooner than most of us expect. A lot of adjacent professions already have these tools and the technologies are well within reach now, so I am fairly confident that we'll see these by the early 2030s.</p>
-    <p>I am much less confident it will be good for education. Some versions I would welcome in my son's Grade 6 classroom tomorrow, but others I would fight. The difference comes down to design decisions and how the data is ultimately used.</p>
-    <p>I am interested in it precisely because it is probably coming in some form, and because the form is still open. The time to interrogate a technology is while its shape is undecided, not after the purchase orders go out.</p>
+    <h2>Reflection: This is a forecast, not an endorsement</h2>
+    <p>I personally believe that some version of an always-on classroom assistant is coming, and sooner than most of us expect. In fact, based on the wide availability of the necessary technologies and existing analogs in other industries, I am confident that we&rsquo;ll see the first of these by the early 2030s.</p>
+    <p>I am much less confident it will be entirely good for education. I would welcome some aspects of this technology in my son&rsquo;s Grade 6 classroom tomorrow, but others I would question or even resist strongly. The decision would come down to how the data is interpreted, shared, and ultimately used.</p>
+    <p>Even though Ambient Education Assistants are still a few years away, I strongly believe that the best time to interrogate the potential impacts of this technology is now, while its shape is undecided. Hopefully educators have a strong voice at the table when these do arrive, so their design and their impact are as positive as possible.</p>
+  </section>
+
+  <section data-sec="qa">
+    <span class="chan"><span class="num">CH 08</span></span>
+    <h2>Quick Questions &amp; Review</h2>
+    <p>Here are your answers to the quick questions above. You may want to pick the one(s) that you find the most compelling and paste them into a comment on <a href="https://blogs.ubc.ca/etec523/" id="blog-link">the blog post</a> as a starting point for a reflection on this forecast.</p>
+    <ol class="qa-list" id="qa-list"></ol>
+    <div class="qa-actions">
+      <button type="button" class="qa-copy" id="qa-copy">Copy my answers</button>
+      <span class="qa-status" id="qa-status" aria-live="polite"></span>
+    </div>
+    <p class="qa-note">Your answers live only in this tab. Nothing is saved or sent anywhere.</p>
+    <p class="thanks">Thank you for reading!</p>
   </section>
 
   <section data-sec="refs" class="refs">
@@ -996,6 +1095,82 @@
       box.replaceChild(f, btn);
     });
   });
+
+  // quick questions: each box feeds its entry in the CH 08 review list, live.
+  // nothing is stored or sent; answers vanish with the tab.
+  (function () {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('.qq'));
+    var list = document.getElementById('qa-list');
+    var copyBtn = document.getElementById('qa-copy');
+    var status = document.getElementById('qa-status');
+    if (!list || !boxes.length) { return; }
+
+    var items = boxes.map(function (box, i) {
+      var input = box.querySelector('.qq-input');
+      var prompt = box.querySelector('.qq-prompt').textContent.trim();
+      var li = document.createElement('li');
+      var q = document.createElement('span');
+      q.className = 'qa-q';
+      q.textContent = (i + 1) + '. ' + prompt;
+      var a = document.createElement('div');
+      li.appendChild(q);
+      li.appendChild(a);
+      list.appendChild(li);
+      function sync() {
+        var v = input.value.trim();
+        if (v) {
+          a.className = 'qa-a';
+          a.textContent = v;
+        } else {
+          a.className = 'qa-a qa-empty';
+          a.innerHTML = 'No answer yet. <a href="#' + input.id + '">Answer it</a>';
+        }
+        update();
+      }
+      input.addEventListener('input', sync);
+      return { prompt: prompt, input: input, sync: sync };
+    });
+
+    function answered() { return items.filter(function (it) { return it.input.value.trim(); }); }
+    function update() { if (copyBtn) { copyBtn.disabled = answered().length === 0; } }
+
+    list.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href^="#qq"]');
+      if (!link) { return; }
+      e.preventDefault();
+      var target = document.getElementById(link.getAttribute('href').slice(1));
+      target.scrollIntoView({ block: 'center' });
+      target.focus({ preventScroll: true });
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var text = answered().map(function (it) {
+          return 'Q: ' + it.prompt + '\nA: ' + it.input.value.trim();
+        }).join('\n\n');
+        function done(ok) {
+          status.textContent = ok ? 'Copied. Paste it into your comment.' : 'Copy failed. Select the text above instead.';
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+        } else {
+          var t = document.createElement('textarea');
+          t.value = text;
+          t.setAttribute('readonly', '');
+          t.style.position = 'fixed';
+          t.style.opacity = '0';
+          document.body.appendChild(t);
+          t.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+          document.body.removeChild(t);
+          done(ok);
+        }
+      });
+    }
+
+    items.forEach(function (it) { it.sync(); });
+  })();
 
   (function () {
     var started = Date.now();
@@ -1203,7 +1378,7 @@
       load:    { label: '02 Decision fatigue', pitch: 'the bit about moving between student conferences, which is the reason I wrote any of this' },
       layers:  { label: '03 Input layers', pitch: 'the four input layers, because that is the part worth arguing with' },
       when:    { label: '04 Opportunities and bottlenecks', pitch: 'the bottlenecks, because they are why this is a forecast and not a wish' },
-      trade:   { label: '05 The trade', pitch: 'the trade, because it is the only part of this I am certain about' },
+      trade:   { label: '05 Double-edged sword', pitch: 'the double-edged sword, because it is the part of this I am most certain about' },
       caveat:  { label: '07 Not an endorsement', pitch: 'the last section, because it tells you what this is and is not' }
     };
 
@@ -1259,7 +1434,7 @@
 
       var msg;
       if (skimmed.length === 0 && read.length >= 5) {
-        msg = 'You actually read the whole thing, which almost nobody does. Nothing to send you back to, so instead: the part I would most like to be wrong about is the trade in section 05.';
+        msg = 'You actually read the whole thing, which almost nobody does. Nothing to send you back to, so instead: the part I would most like to be wrong about is the double-edged sword in section 05.';
       } else if (skimmed.length === 0) {
         msg = 'Nothing obviously skipped. If you have another minute, ' + SECTION_META[(pick || scored[0]).k].pitch + '.';
       } else {
