@@ -335,7 +335,8 @@
   .qa-list .qa-q { display: block; margin-bottom: 6px; letter-spacing: .06em; text-transform: none; font-size: 12px; line-height: 1.45; }
   .qa-list .qa-a { color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
   .qa-list .qa-empty { color: var(--muted); font-style: italic; }
-  .qa-actions { display: flex; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+  .qa-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .qa-row[hidden] { display: none; }
   .qa-copy {
     font-family: var(--mono);
     font-size: 11px;
@@ -345,7 +346,7 @@
     background: var(--amber);
     border: 0;
     border-radius: 2px;
-    padding: 10px 14px;
+    padding: 7px 12px;
     cursor: pointer;
   }
   .qa-copy:hover, .qa-copy:focus-visible { background: var(--cyan); outline: none; }
@@ -1075,10 +1076,6 @@
     <h2>Quick Questions &amp; Review</h2>
     <p>Here are your answers to the quick questions above. You may want to pick the one(s) that you find the most compelling and paste them into a comment on <a href="https://blogs.ubc.ca/etec523/" id="blog-link">the blog post</a> as a starting point for a reflection on this forecast.</p>
     <ol class="qa-list" id="qa-list"></ol>
-    <div class="qa-actions">
-      <button type="button" class="qa-copy" id="qa-copy">Copy my answers</button>
-      <span class="qa-status" id="qa-status" aria-live="polite"></span>
-    </div>
     <p class="qa-note">Your answers live only in this tab. Nothing is saved or sent anywhere.</p>
     <p class="thanks">Thank you for reading!</p>
   </section>
@@ -1116,14 +1113,31 @@
     });
   });
 
-  // quick questions: each box feeds its entry in the CH 08 review list, live.
+  // quick questions: each box feeds its entry in the CH 08 review list, live,
+  // and each answered entry gets its own copy button.
   // nothing is stored or sent; answers vanish with the tab.
   (function () {
     var boxes = Array.prototype.slice.call(document.querySelectorAll('.qq'));
     var list = document.getElementById('qa-list');
-    var copyBtn = document.getElementById('qa-copy');
-    var status = document.getElementById('qa-status');
     if (!list || !boxes.length) { return; }
+
+    function copyText(text, done) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+        return;
+      }
+      var t = document.createElement('textarea');
+      t.value = text;
+      t.setAttribute('readonly', '');
+      t.style.position = 'fixed';
+      t.style.opacity = '0';
+      document.body.appendChild(t);
+      t.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(t);
+      done(ok);
+    }
 
     var items = boxes.map(function (box, i) {
       var input = box.querySelector('.qq-input');
@@ -1133,26 +1147,46 @@
       q.className = 'qa-q';
       q.textContent = (i + 1) + '. ' + prompt;
       var a = document.createElement('div');
+      var row = document.createElement('div');
+      row.className = 'qa-row';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'qa-copy';
+      btn.textContent = 'Copy';
+      btn.setAttribute('aria-label', 'Copy your answer to question ' + (i + 1));
+      var status = document.createElement('span');
+      status.className = 'qa-status';
+      status.setAttribute('aria-live', 'polite');
+      row.appendChild(btn);
+      row.appendChild(status);
       li.appendChild(q);
       li.appendChild(a);
+      li.appendChild(row);
       list.appendChild(li);
+
+      btn.addEventListener('click', function () {
+        var text = 'Q: ' + prompt + '\nA: ' + input.value.trim();
+        copyText(text, function (ok) {
+          status.textContent = ok ? 'Copied. Paste it into your comment.' : 'Copy failed. Select the text instead.';
+        });
+      });
+
       function sync() {
         var v = input.value.trim();
+        status.textContent = '';
         if (v) {
           a.className = 'qa-a';
           a.textContent = v;
+          row.hidden = false;
         } else {
           a.className = 'qa-a qa-empty';
           a.innerHTML = 'No answer yet. <a href="#' + input.id + '">Answer it</a>';
+          row.hidden = true;
         }
-        update();
       }
       input.addEventListener('input', sync);
-      return { prompt: prompt, input: input, sync: sync };
+      return { sync: sync };
     });
-
-    function answered() { return items.filter(function (it) { return it.input.value.trim(); }); }
-    function update() { if (copyBtn) { copyBtn.disabled = answered().length === 0; } }
 
     list.addEventListener('click', function (e) {
       var link = e.target.closest('a[href^="#qq"]');
@@ -1162,32 +1196,6 @@
       target.scrollIntoView({ block: 'center' });
       target.focus({ preventScroll: true });
     });
-
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function () {
-        var text = answered().map(function (it) {
-          return 'Q: ' + it.prompt + '\nA: ' + it.input.value.trim();
-        }).join('\n\n');
-        function done(ok) {
-          status.textContent = ok ? 'Copied. Paste it into your comment.' : 'Copy failed. Select the text above instead.';
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
-        } else {
-          var t = document.createElement('textarea');
-          t.value = text;
-          t.setAttribute('readonly', '');
-          t.style.position = 'fixed';
-          t.style.opacity = '0';
-          document.body.appendChild(t);
-          t.select();
-          var ok = false;
-          try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-          document.body.removeChild(t);
-          done(ok);
-        }
-      });
-    }
 
     items.forEach(function (it) { it.sync(); });
   })();
@@ -1209,7 +1217,12 @@
     var pausedMs = 0;
     var pausedSince = null;
 
-    var secs = Array.prototype.slice.call(document.querySelectorAll('[data-sec]'));
+    // track only up to and including the readout; sections after it are not tracked
+    var secs = [];
+    Array.prototype.some.call(document.querySelectorAll('[data-sec]'), function (el) {
+      secs.push(el);
+      return el.dataset.sec === 'reveal';
+    });
     secs.forEach(function (el) { dwell[el.dataset.sec] = 0; });
 
     function tickDwell() {
@@ -1326,7 +1339,7 @@
 
     function scores() {
       var mins = elapsed() / 60000;
-      var bodyDwell = ['caveat','analogs','load','layers','when','trade']
+      var bodyDwell = ['analogs','load','layers','when','trade']
         .reduce(function (a, k) { return a + (dwell[k] || 0); }, 0);
       var seen = Object.keys(dwell).filter(function (k) { return (dwell[k] || 0) > 1200; }).length;
 
@@ -1374,7 +1387,7 @@
 
     /* ---------- attention map ---------- */
 
-    var MAP_ORDER = ['analogs','load','layers','when','trade','caveat'];
+    var MAP_ORDER = ['analogs','load','layers','when','trade'];
 
     // give every mapped section an id so the map can link to it,
     // and drop a return link into each channel header
@@ -1398,8 +1411,7 @@
       load:    { label: '02 Decision fatigue', pitch: 'the bit about moving between student conferences, which is the reason I wrote any of this' },
       layers:  { label: '03 Input layers', pitch: 'the four input layers, because that is the part worth arguing with' },
       when:    { label: '04 Opportunities and bottlenecks', pitch: 'the bottlenecks, because they are why this is a forecast and not a wish' },
-      trade:   { label: '05 Double-edged sword', pitch: 'the double-edged sword, because it is the part of this I am most certain about' },
-      caveat:  { label: '07 Not an endorsement', pitch: 'the last section, because it tells you what this is and is not' }
+      trade:   { label: '05 Double-edged sword', pitch: 'the double-edged sword, because it is the part of this I am most certain about' }
     };
 
     var WORDS = {};
@@ -1445,7 +1457,7 @@
       var read = scored.filter(function (x) { return x.t >= 0.8; });
 
       // what to send them back to, in order of what I actually want read
-      var priority = ['trade', 'load', 'layers', 'analogs', 'when', 'caveat'];
+      var priority = ['trade', 'load', 'layers', 'analogs', 'when'];
       var pick = null;
       for (var i = 0; i < priority.length; i++) {
         var cand = scored.filter(function (x) { return x.k === priority[i]; })[0];
@@ -1453,7 +1465,7 @@
       }
 
       var msg;
-      if (skimmed.length === 0 && read.length >= 5) {
+      if (skimmed.length === 0 && read.length >= 4) {
         msg = 'You actually read the whole thing, which almost nobody does. Nothing to send you back to, so instead: the part I would most like to be wrong about is the double-edged sword in section 05.';
       } else if (skimmed.length === 0) {
         msg = 'Nothing obviously skipped. If you have another minute, ' + SECTION_META[(pick || scored[0]).k].pitch + '.';
