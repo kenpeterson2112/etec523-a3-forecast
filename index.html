@@ -1209,7 +1209,12 @@
     var pausedMs = 0;
     var pausedSince = null;
 
-    var secs = Array.prototype.slice.call(document.querySelectorAll('[data-sec]'));
+    // track only up to and including the readout; sections after it are not tracked
+    var secs = [];
+    Array.prototype.some.call(document.querySelectorAll('[data-sec]'), function (el) {
+      secs.push(el);
+      return el.dataset.sec === 'reveal';
+    });
     secs.forEach(function (el) { dwell[el.dataset.sec] = 0; });
 
     function tickDwell() {
@@ -1326,7 +1331,7 @@
 
     function scores() {
       var mins = elapsed() / 60000;
-      var bodyDwell = ['caveat','analogs','load','layers','when','trade']
+      var bodyDwell = ['analogs','load','layers','when','trade']
         .reduce(function (a, k) { return a + (dwell[k] || 0); }, 0);
       var seen = Object.keys(dwell).filter(function (k) { return (dwell[k] || 0) > 1200; }).length;
 
@@ -1374,7 +1379,7 @@
 
     /* ---------- attention map ---------- */
 
-    var MAP_ORDER = ['analogs','load','layers','when','trade','caveat'];
+    var MAP_ORDER = ['analogs','load','layers','when','trade'];
 
     // give every mapped section an id so the map can link to it,
     // and drop a return link into each channel header
@@ -1398,8 +1403,7 @@
       load:    { label: '02 Decision fatigue', pitch: 'the bit about moving between student conferences, which is the reason I wrote any of this' },
       layers:  { label: '03 Input layers', pitch: 'the four input layers, because that is the part worth arguing with' },
       when:    { label: '04 Opportunities and bottlenecks', pitch: 'the bottlenecks, because they are why this is a forecast and not a wish' },
-      trade:   { label: '05 Double-edged sword', pitch: 'the double-edged sword, because it is the part of this I am most certain about' },
-      caveat:  { label: '07 Not an endorsement', pitch: 'the last section, because it tells you what this is and is not' }
+      trade:   { label: '05 Double-edged sword', pitch: 'the double-edged sword, because it is the part of this I am most certain about' }
     };
 
     var WORDS = {};
@@ -1445,7 +1449,7 @@
       var read = scored.filter(function (x) { return x.t >= 0.8; });
 
       // what to send them back to, in order of what I actually want read
-      var priority = ['trade', 'load', 'layers', 'analogs', 'when', 'caveat'];
+      var priority = ['trade', 'load', 'layers', 'analogs', 'when'];
       var pick = null;
       for (var i = 0; i < priority.length; i++) {
         var cand = scored.filter(function (x) { return x.k === priority[i]; })[0];
@@ -1453,7 +1457,7 @@
       }
 
       var msg;
-      if (skimmed.length === 0 && read.length >= 5) {
+      if (skimmed.length === 0 && read.length >= 4) {
         msg = 'You actually read the whole thing, which almost nobody does. Nothing to send you back to, so instead: the part I would most like to be wrong about is the double-edged sword in section 05.';
       } else if (skimmed.length === 0) {
         msg = 'Nothing obviously skipped. If you have another minute, ' + SECTION_META[(pick || scored[0]).k].pitch + '.';
