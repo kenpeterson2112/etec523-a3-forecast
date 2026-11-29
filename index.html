@@ -360,7 +360,27 @@
     color: var(--muted);
     margin-top: 24px;
     text-transform: uppercase;
+    line-height: 1.6;
   }
+  .mast h1 + .byline { margin-top: 12px; }
+
+  .why {
+    margin-top: 22px;
+    border-left: 3px solid var(--cyan);
+    padding: 4px 0 4px 16px;
+  }
+  .why-label, .problem-label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 8px;
+  }
+  .why p { margin: 0; color: var(--ink); font-size: 17px; font-style: italic; }
+  .problem-label { margin: 30px 0 0; color: var(--amber); }
+  .problem-label + .deck { margin-top: 8px; }
 
   /* ---------- disclosure ---------- */
 
@@ -862,13 +882,19 @@
   <header class="mast" data-sec="masthead">
     <div class="kicker">ETEC 523 &middot; Assignment 3 &middot; Forecast</div>
     <h1>Read the Room</h1>
+    <div class="byline">Ken Peterson &middot; EdTech Implementation &amp; Support Professional &middot; 13 years @ Nelson Education</div>
+    <div class="why">
+      <span class="why-label">Why I care</span>
+      <p>I have been directly supporting K-12 educators for more than a decade and I am still constantly amazed and dismayed at the lack of support, resources, and tools that the average teacher has access to. I have learned that teachers are naturally adept at understanding the needs of their students, but everybody has limits and even the most experienced teachers struggle to keep it all in their heads. A tool that helped them do this would be a game changer, but it would also open the door to some new dangers. With great power comes great visibility.</p>
+    </div>
+    <span class="problem-label">The Problem</span>
     <p class="deck">Classrooms are complicated and often hectic environments. At any given time, there could be a dozen students struggling with a task, five students ready to move on, and a handful of others at various other levels of productivity or well-being. It is up to the teacher to read the room and make quick decisions on the next move, and an oft-cited total number of daily decisions is an incredible <strong><u>1,500</u></strong> (Klein, 2021). These decisions are mostly made in the moment with whatever data they can recall in addition to whatever information they can glean from their surroundings.</p>
     <figure class="photo">
       <img src="images/classroom.jpg" width="1400" height="933" alt="A high school English teacher leans over a student's desk to check their work." loading="lazy">
       <figcaption>Photo: Allison Shelley/The Verbatim Agency for EDUimages, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></figcaption>
     </figure>
     <p class="deck">Many other professions have similarly hectic and high pressure environments, such as emergency rooms, 24/7 call centers, and fighter jet cockpits. The difference is that the humans operating in these environments increasingly have <strong>automated, ambient systems</strong> feeding them intelligence so they can make well-informed decisions in realtime based on data and telemetrics; meanwhile teachers are still mostly on their own.</p>
-    <p class="deck">The first 1:22 of this video provides a nice succinct overview of what an Ambient Intelligent Assistance does and how it uses a mesh of local devices to collect data and serve it up to the user (Arm, 2023).</p>
+    <p class="deck">The first 1:22 of this video shows how an ambient intelligent assistant uses a mesh of local devices to collect data and serve it up to the user (Arm, 2023).</p>
     <div class="video" data-yt="r5-t9DnqLnI" data-end="82">
       <button type="button" class="video-play" aria-label="Play video: What is Ambient Intelligence? (Arm), first 1:22">
         <span class="video-icon" aria-hidden="true"></span>
@@ -877,10 +903,9 @@
         <span class="video-note">Loads from YouTube only when you press play</span>
       </button>
     </div>
-    <p class="deck">This forecast will explore the likelihood, benefits, and risks of systems like these becoming available to teachers and what it might mean for teaching as a profession.</p>
 
     <div class="disclose" data-sec="disclosure">
-      <b>Full Disclosure:</b> this page is tracking your interactions with it. Nothing is stored, nothing is transmitted anywhere, and it all disappears when you close the tab. At the end of this page, you will see what it collected and hopefully understand why I included this functionality.
+      <b>Full Disclosure:</b> this page is tracking your interactions with it. Nothing is stored, nothing is transmitted anywhere, and it all disappears when you close the tab. At the end, you will see what it collected, and why.
       <span id="optout-line">If you are uncomfortable with this, you can <button type="button" class="optout" id="optout">click here</button> to disable the tracking.</span>
     </div>
   </header>
@@ -919,7 +944,7 @@
   <section data-sec="load">
     <span class="chan"><span class="num">CH 02</span></span>
     <h2>Data overwhelm and Decision Fatigue</h2>
-    <p>Cognitive load theory (Sweller, 1988) applies as much to educators as it does to learners. Reducing distraction and giving students the appropriate amount of challenge are by now accepted and well established practices. However, teachers can benefit from the same approach, and would certainly be able to operate more effectively in an environment in which their cognitive load is reduced (Feldon, 2007). This actually raises a counterargument to the idea of an ambient assistant, because this new source of information might just add to the overwhelm, especially if it resides on a screen or is embedded in a pair of smart glasses.</p>
+    <p>Cognitive load theory (Sweller, 1988) applies as much to educators as it does to learners. We already reduce distraction and calibrate challenge for students; teachers would also work more effectively with a lighter cognitive load (Feldon, 2007). This actually raises a counterargument to the idea of an ambient assistant, because this new source of information might just add to the overwhelm, especially if it resides on a screen or is embedded in a pair of smart glasses.</p>
     <p>However, if the assistant allows teachers to offload data management and memory work, they can remain focused on the task at hand. For example, if you have conferences or discussions with several students during a lesson and each is at a different level of understanding, an assistant with access to a rubric and your planning documentation could update records instantly and allow the educator to move freely between conversations, trusting that their interactions would be catalogued and preserved for when they had the time and energy to analyze them and adjust their planning.</p>
   </section>
 
@@ -961,13 +986,13 @@
     <h2>Opportunities and Bottlenecks</h2>
     <p>The technologies that would capture and report this kind of data (microphones, accelerometers, cameras, smartphones) are already in use in many classrooms, so this solution is hardly science fiction and the true barriers are not technical. The real barriers to this kind of tool finding a foothold in classrooms are:</p>
     <ol class="points">
-      <li><strong>Data Fragmentation</strong> &ndash; the existing signals and datasets exist across multiple systems that do not talk to each other.</li>
+      <li><strong>Data Fragmentation</strong> &ndash; the signals live in separate systems that seldom interact.</li>
       <li><strong>Speed &amp; Cost</strong> &ndash; continuous multimodal capture is too slow and too expensive to send to the cloud for constant processing by an AI tool.</li>
       <li><strong>Privacy &amp; Security</strong> &ndash; tracking this amount of data related to students and minors raises serious questions about surveillance, data security and access.</li>
     </ol>
     <p>Potential solutions to these challenges include:</p>
     <ol class="points">
-      <li><strong>Platform Integration</strong> &ndash; constructing a contextual framework that allows all of these data sources to arrive at a single destination for storage and analysis.</li>
+      <li><strong>Platform Integration</strong> &ndash; one framework that brings these data sources together for analysis.</li>
       <li><strong>Localization</strong> &ndash; small models that can process the inputs without anything leaving the classroom.</li>
       <li><strong>Responsible Data Stewardship</strong> &ndash; raw data is always scrubbed after processing, any analysis that leaves the classroom is anonymized, and all systems are held to rigorous standards that prioritize student privacy.</li>
     </ol>
@@ -1015,7 +1040,7 @@
       </div>
     </div>
 
-    <p style="margin-top:18px"><strong>Please consider:</strong> A machine tracked your actions, decided what attention, distraction, and engagement looked like, scored them out of 100, and then showed you the number as though it were a fact about you. Those three dimensions were my invention and so are the formulas used to calculate them, but they are inherently subjective and also confined to the results of a limited data set. This doesn&rsquo;t necessarily invalidate them, but it invites important questions about how to use this kind of data.</p>
+    <p style="margin-top:18px"><strong>Please consider:</strong> A machine tracked your actions, decided what attention, distraction, and engagement looked like, scored them out of 100, and then showed you the number as though it were a fact about you. I invented those three dimensions and their formulas: they are subjective and drawn from a thin slice of data. That doesn&rsquo;t make them useless, but it raises real questions about how this kind of data gets used.</p>
 
     <p class="integrity">NOTE: Everything above was computed in your browser. No network request, no storage, no analytics, no third-party fonts. If you refresh your browser it is all gone.</p>
 
@@ -1027,18 +1052,13 @@
 
     <div class="turn">
       <span class="label">Imagine this in a Classroom</span>
-      <p>Imagine you could see this data sourced from a reading you assigned to your class, with data presented for every individual student and totalled up for the whole class. An ambient assistant could see which sections your whole class or individual students moved through quickly, maybe too quickly, and which ones they stayed with a little longer. It could alert teachers if certain thresholds weren&rsquo;t met or were exceeded.</p>
+      <p>Imagine this data for a reading you assigned, for each student and for the class as a whole. An ambient assistant could see which sections your whole class or individual students moved through quickly, maybe too quickly, and which ones they stayed with a little longer. It could alert teachers if certain thresholds weren&rsquo;t met or were exceeded.</p>
     </div>
 
     <div class="qq">
       <span class="qq-tag">Quick question</span>
       <label class="qq-prompt" for="qq5">How would you use this data? Would it be helpful or distracting?</label>
       <textarea id="qq5" class="qq-input" rows="3" placeholder="Type your answer here"></textarea>
-    </div>
-
-    <div class="turn">
-      <span class="label">The Admin Layer</span>
-      <p>And now for an uncomfortable question: imagine if a school principal could see the same data but mapped to how you taught. Even if this was positioned as information to help support teachers or inform professional learning, this could raise serious ethical questions about privacy, surveillance and teacher professionalism.</p>
     </div>
   </section>
 
