@@ -1023,6 +1023,7 @@
   section[data-sec="when"]    { --acc: var(--mint);   --acc-rgb: var(--mint-rgb); }
   section[data-sec="trade"]   { --acc: var(--pink);   --acc-rgb: var(--pink-rgb); }
   section[data-sec="reveal"]  { --acc: var(--sky);    --acc-rgb: var(--sky-rgb); }
+  section[data-sec="classroom"] { --acc: var(--gold); --acc-rgb: var(--gold-rgb); }
   section[data-sec="caveat"]  { --acc: var(--violet); --acc-rgb: var(--violet-rgb); }
   section[data-sec="qa"]      { --acc: var(--mint);   --acc-rgb: var(--mint-rgb); }
 
@@ -1336,17 +1337,17 @@
       <div class="layer risk-high">
         <h3>Audio and speech</h3>
         <p>Talk-time ratios, questioning patterns, who has not spoken. Decibel-only is nearly free; transcription and tracking raise privacy concerns, so the source audio would need to be ephemeral.</p>
-        <div class="tags"><span class="tag">High privacy cost</span><span class="tag">Established</span></div>
+        <div class="tags"><span class="tag">High privacy cost</span><span class="tag">Easily trackable with current tech</span></div>
       </div>
       <div class="layer risk-low">
         <h3>Digital activity</h3>
         <p>Which resource is open, where responses were sent or not, how long a task actually took. This already exists in the systems schools have bought but is often fragmented across platforms and tools.</p>
-        <div class="tags"><span class="tag">Low privacy cost</span><span class="tag">In classrooms today</span></div>
+        <div class="tags"><span class="tag">Low privacy cost</span><span class="tag">Frequently tracked by current tech</span></div>
       </div>
       <div class="layer risk-low">
         <h3>Environment</h3>
         <p>Occupancy, temperature, air quality, light. No personal data at all, and off-the-shelf hardware. Dull on the surface but potentially useful if heat, humidity, lighting or other factors reach uncomfortable levels.</p>
-        <div class="tags"><span class="tag">Near-zero privacy cost</span><span class="tag">Here now</span></div>
+        <div class="tags"><span class="tag">Near-zero privacy cost</span><span class="tag">Easily trackable with current tech</span></div>
       </div>
       <div class="layer risk-high">
         <h3>Vision</h3>
@@ -1386,10 +1387,10 @@
   <section data-sec="trade">
     <span class="chan"><span class="num">CH 05</span></span>
     <h2>The Double-Edged Sword</h2>
-    <p>On-device processing would protect students from external surveillance, but the same isn&rsquo;t true for teachers, because the metadata is the surveillance. A system can discard every second of audio and still produce a permanent record of how long you talked, where you stood, and who you never got to. This data, which the teacher would use in their class, could also be seen by admins who could potentially use it to indirectly observe an educator&rsquo;s activities in their classroom.</p>
+    <p>On-device processing would protect students from external surveillance, but the same isn&rsquo;t true for teachers, because the metadata becomes the surveillance. A system can discard every second of audio and still produce a permanent record of how long you talked, where you stood, and which students you missed. This data, which the teacher would use in their class, could also be seen by admins who could potentially use it to indirectly observe an educator&rsquo;s activities in their classroom.</p>
     <div class="qq">
       <span class="qq-tag">Quick question</span>
-      <label class="qq-prompt" for="qq3">If you knew that your teaching was being tracked somehow, would this impact your teaching?</label>
+      <label class="qq-prompt" for="qq3">If you knew that your teaching was being tracked somehow, would this impact your practice? If so, how?</label>
       <textarea id="qq3" class="qq-input" rows="3" placeholder="Type your answer here"></textarea>
     </div>
   </section>
@@ -1423,7 +1424,7 @@
       </details>
     </div>
 
-    <p style="margin-top:18px"><strong>Please consider:</strong> Your actions were tracked autonomously, scored out of 100, and then displayed as though the result were a quantified fact about you. I invented those three dimensions and their formulas: they are subjective and drawn from a thin slice of data. That doesn&rsquo;t make them useless, but it raises real questions about how this kind of data gets used.</p>
+    <p style="margin-top:18px"><strong>Please consider:</strong> Your actions were tracked autonomously, scored out of 100, and then displayed as though the result were a quantified fact about you. I invented the dimensions, and they are drawn from a thin slice of data. That doesn&rsquo;t make them useless, but it does raise real questions about how this kind of data should be used.</p>
 
 
     <div class="qq">
@@ -1431,11 +1432,12 @@
       <label class="qq-prompt" for="qq4">Now that you&rsquo;ve experienced your own activities being tracked and quantified, how do you think students would react to this? Would it impact their behaviour as learners?</label>
       <textarea id="qq4" class="qq-input" rows="3" placeholder="Type your answer here"></textarea>
     </div>
+  </section>
 
-    <div class="turn">
-      <span class="label">Imagine this in a Classroom</span>
-      <p>Imagine this data for a reading you assigned, for each student and for the class as a whole. An ambient assistant could see which sections your whole class or individual students moved through quickly, maybe too quickly, and which ones they stayed with a little longer. It could alert teachers if certain thresholds weren&rsquo;t met or were exceeded.</p>
-    </div>
+  <section data-sec="classroom">
+    <span class="chan"><span class="num">CH 07</span></span>
+    <h2>Forecasting in a Real Classroom</h2>
+    <p>Imagine having this data for a reading you assigned, for each student and for the class as a whole. An ambient assistant could see which sections your whole class or individual students moved through quickly, maybe too quickly, and which ones they stayed with a little longer. It could alert you if certain thresholds weren&rsquo;t met or were exceeded, and let you know when students appear ready to move on.</p>
 
     <div class="mock">
       <span class="label">Forecasted Mockup</span>
@@ -1500,7 +1502,7 @@
   </section>
 
   <section data-sec="caveat">
-    <span class="chan"><span class="num">CH 07</span></span>
+    <span class="chan"><span class="num">CH 08</span></span>
     <h2>Reflection: This is a forecast, <strong><u>not</u></strong> an endorsement</h2>
     <p>I personally believe that some version of an always-on classroom assistant is coming, and sooner than most of us expect. In fact, based on the wide availability of the necessary technologies and existing analogs in other industries, I am confident that we&rsquo;ll see the first of these by the early 2030s.</p>
     <p>I am much less confident it will be entirely good for education. I would welcome some aspects of this technology in my son&rsquo;s Grade 6 classroom tomorrow, but others I would question or even resist strongly. The decision would come down to how the data is interpreted, shared, and ultimately used.</p>
@@ -1508,12 +1510,13 @@
   </section>
 
   <section data-sec="qa">
-    <span class="chan"><span class="num">CH 08</span></span>
+    <span class="chan"><span class="num">CH 09</span></span>
     <h2>Quick Questions &amp; Review</h2>
     <p>Here are your answers to the quick questions above. You may want to pick the one(s) that you find the most compelling and paste them into a comment on <a href="https://blogs.ubc.ca/etec523/" id="blog-link">the blog post</a> as a starting point for a reflection on this forecast.</p>
     <ol class="qa-list" id="qa-list"></ol>
     <p class="qa-note">Your answers live only in this tab. Nothing is saved or sent anywhere.</p>
-    <p class="thanks">Thank you for reading!</p>
+    <p>I&rsquo;m very eager to hear your thoughts on this concept. If you can&rsquo;t pick, I&rsquo;m most interested in your answer to the <a href="#qq3">Chapter 5 Quick Question</a> on how surveillance would impact your practice.</p>
+    <p class="thanks">Thank you for reading and for engaging!</p>
   </section>
 
   <section data-sec="refs" class="refs">
