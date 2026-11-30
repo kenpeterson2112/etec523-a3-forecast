@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#081019">
-<meta name="description" content="A forecast of the always-on, teacher-facing classroom assistant. ETEC 523 Assignment 3, Ken Peterson.">
+<meta name="description" content="A forecast of the ambient classroom assistant: what an AI that reads the room could do for teachers, and what it could cost them. ETEC 523 Assignment 3, Ken Peterson.">
 <meta name="author" content="Ken Peterson">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Read the Room">
-<meta property="og:description" content="A forecast of the always-on, teacher-facing classroom assistant. ETEC 523, UBC MET.">
+<meta property="og:description" content="A forecast of the ambient classroom assistant: what an AI that reads the room could do for teachers, and what it could cost them. ETEC 523, UBC MET.">
 <style>
   html { -webkit-text-size-adjust: 100%; }
   img, video, iframe { max-width: 100%; }
@@ -1023,6 +1023,7 @@
   section[data-sec="when"]    { --acc: var(--mint);   --acc-rgb: var(--mint-rgb); }
   section[data-sec="trade"]   { --acc: var(--pink);   --acc-rgb: var(--pink-rgb); }
   section[data-sec="reveal"]  { --acc: var(--sky);    --acc-rgb: var(--sky-rgb); }
+  section[data-sec="classroom"] { --acc: var(--gold); --acc-rgb: var(--gold-rgb); }
   section[data-sec="caveat"]  { --acc: var(--violet); --acc-rgb: var(--violet-rgb); }
   section[data-sec="qa"]      { --acc: var(--mint);   --acc-rgb: var(--mint-rgb); }
 
@@ -1123,6 +1124,25 @@
   .qq-input:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(var(--violet-rgb), .22); }
   .turn p { color: var(--ink); }
   .turn + .turn { border-color: rgba(var(--m-rgb), .35); }
+
+  .thesis {
+    margin-top: 18px; padding: 0 16px 16px; border-radius: 14px; overflow: hidden;
+    border: 1px solid rgba(var(--sky-rgb), .45);
+    background: linear-gradient(165deg, rgba(var(--sky-rgb), .16), rgba(var(--violet-rgb), .10) 55%, rgba(14, 26, 38, .96));
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .38);
+  }
+  .thesis-label {
+    display: flex; align-items: center; gap: 9px; margin: 0 -16px 12px; padding: 11px 16px;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--sky);
+    background: rgba(var(--sky-rgb), .10); border-bottom: 1px solid rgba(var(--sky-rgb), .22);
+  }
+  .thesis-label::before {
+    content: "\2605"; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; flex: none;
+    font-size: 11px; color: var(--ground); background: linear-gradient(135deg, var(--sky), var(--violet));
+    box-shadow: 0 0 12px rgba(var(--sky-rgb), .55);
+  }
+  .thesis p { margin: 0; color: var(--ink); font-size: 18px; line-height: 1.5; }
+  .thesis strong { color: var(--sky); }
 
   /* ---------- readout ---------- */
   .panel-head {
@@ -1272,8 +1292,8 @@
       <img src="images/classroom.jpg" width="1400" height="933" alt="A high school English teacher leans over a student's desk to check their work." loading="lazy">
       <figcaption>Photo: Allison Shelley/The Verbatim Agency for EDUimages, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></figcaption>
     </figure>
-    <p class="deck">Many other professions have similarly hectic and high pressure environments, such as emergency rooms, 24/7 call centers, and fighter jet cockpits. The difference is that the humans operating in these environments increasingly have <strong>automated, ambient systems</strong> feeding them intelligence so they can make well-informed decisions in realtime based on data and telemetrics; meanwhile teachers are still mostly on their own.</p>
-    <p class="deck">The first 1:22 of this video shows how an ambient intelligent assistant uses a mesh of local devices to collect data and serve it up to the user (Arm, 2023).</p>
+    <p class="deck">Many other professions have similarly hectic and high pressure environments, such as emergency rooms, 24/7 call centres, and fighter jet cockpits. The difference is that the humans operating in these environments increasingly have <strong>automated, ambient systems</strong> feeding them intelligence so they can make well-informed decisions in real time based on data and telemetry; meanwhile teachers are still mostly on their own.</p>
+    <p class="deck">The first 1:22 of this video shows how an ambient intelligence system uses a mesh of local devices to collect data and serve it up to the user (Arm, 2023).</p>
     <div class="video" data-yt="r5-t9DnqLnI" data-end="82">
       <button type="button" class="video-play" aria-label="Play video: What is Ambient Intelligence? (Arm), first 1:22">
         <span class="video-icon" aria-hidden="true"></span>
@@ -1288,12 +1308,18 @@
       Before going further, please note that this page is tracking your interactions with it. Nothing is stored, nothing is transmitted anywhere, and it all disappears when you close the tab.
       <span id="optout-line">At the end, you will see what it collected, but if you are uncomfortable with this, you can <button type="button" class="optout" id="optout">click here</button> to disable the tracking.</span>
     </div>
+
+    <p class="deck">Throughout this course we&rsquo;ve researched, shared, and discussed a wide range of ways that different mobile technologies could impact teaching and learning, now and in the future.</p>
+    <div class="thesis">
+      <span class="thesis-label">My thesis</span>
+      <p>In the near future, a proliferation of ubiquitous mobile and wearable technologies will form ambient meshes of data sources, feeding a new generation of AI-powered <strong>ambient classroom assistants</strong> that will supply educators with real-time insights and support.</p>
+    </div>
   </header>
 
   <section data-sec="analogs">
     <span class="chan"><span class="num">CH 01</span></span>
     <h2>Existing Ambient Intelligence Systems</h2>
-    <p>The examples below provide evidence that an Ambient Classroom Assistant is feasible. The most visible use case in health care is ambient scribing tools that track conversations and other data inputs to help doctors and health care workers accurately track information in realtime (VoiceboxMD, 2026).</p>
+    <p>The examples below provide evidence that an ambient classroom assistant is feasible. The most visible use cases in health care are ambient scribing tools that track conversations and other data inputs to help doctors and health care workers accurately track information in real time (VoiceboxMD, 2026).</p>
     <div class="feature">
       <span class="who">Clinic</span>
       <span class="what">Ambient scribes listen to the visit and draft the note (Tierney et al., 2024). The clinician can devote more attention to the patient.</span>
@@ -1310,43 +1336,43 @@
     <div class="grid">
       <div class="cell"><span class="who">Hospital wards</span><figure class="cell-photo"><img src="images/hospital-ward.jpg" width="900" height="506" alt="A doctor in a white coat and stethoscope holds a tablet." loading="lazy"><figcaption>Photo: <a href="https://www.publicdomainpictures.net/en/view-image.php?image=418547&amp;picture=female-doctor-holding-a-tablet">Public Domain Pictures</a></figcaption></figure><span class="what">Deterioration scoring watches every patient at once and tells one nurse who to see next and which patients need care most urgently (Escobar et al., 2020).</span></div>
       <div class="cell"><span class="who">Call centre</span><figure class="cell-photo"><img src="images/call-centre.jpg" width="900" height="600" alt="Call centre agents in headsets working at computers; one smiles toward the camera." loading="lazy"><figcaption>Photo: BaljkanN4 on <a href="https://unsplash.com/photos/a-smiling-woman-wearing-a-headset-at-a-computer-wnpf3Q5pkXA">Unsplash</a></figcaption></figure><span class="what">Real-time assist listens to a live call and coaches the agent mid-sentence while serving up key information to agents and managers (Brynjolfsson et al., 2025).</span></div>
-      <div class="cell"><span class="who">Cockpit</span><figure class="cell-photo"><img src="images/cockpit-hud.jpg" width="640" height="480" alt="Head-up display in an F/A-18C cockpit, with flight data projected over the view of an aircraft carrier deck ahead." loading="lazy"><figcaption>Photo: US Navy, public domain, via <a href="https://en.wikipedia.org/wiki/Head-up_display">Wikimedia Commons</a></figcaption></figure><span class="what">Threshold alerting systems provide realtime visual telemetry to pilots who can keep their hands on the controls at all times.</span></div>
+      <div class="cell"><span class="who">Cockpit</span><figure class="cell-photo"><img src="images/cockpit-hud.jpg" width="640" height="480" alt="Head-up display in an F/A-18C cockpit, with flight data projected over the view of an aircraft carrier deck ahead." loading="lazy"><figcaption>Photo: US Navy, public domain, via <a href="https://en.wikipedia.org/wiki/Head-up_display">Wikimedia Commons</a></figcaption></figure><span class="what">Threshold alerting systems provide real-time visual telemetry to pilots who can keep their hands on the controls at all times.</span></div>
       <div class="cell"><span class="who">Sideline</span><figure class="cell-photo"><img src="images/sideline-tablet.jpg" width="900" height="1350" alt="A coach in a headset shows a football player data on a tablet on the sideline." loading="lazy" style="object-position: 50% 52%"><figcaption>Photo: <a href="https://www.pexels.com/photo/a-man-with-headphones-holding-a-tablet-beside-a-man-wearing-a-football-uniform-9539098/">Pexels</a></figcaption></figure><span class="what">Athlete telemetry reaches the coach or trainer, not the athlete. The data can be used to improve performance or prevent injury.</span></div>
       <div class="cell empty"><span class="who">Classroom</span><figure class="cell-photo"><img src="images/classroom-card.jpg" width="900" height="600" alt="A teacher gestures as she leads a discussion at the whiteboard, with students seated at desks in the foreground." loading="lazy"><figcaption>Photo: Allison Shelley for EDUimages, <a href="https://images.all4ed.org/teacher-leads-high-school-research-class/">CC BY-NC 4.0</a></figcaption></figure><span class="what">Nothing live. One adult, thirty learners, and whatever the adult can hold in their head.</span></div>
     </div>
     <div class="qq">
       <span class="qq-tag">Quick question</span>
-      <label class="qq-prompt" for="qq1">Were you aware of these ambient assistants? Are there others you can think of?</label>
+      <label class="qq-prompt" for="qq1">Were you aware of these ambient systems? Are there others you can think of?</label>
       <textarea id="qq1" class="qq-input" rows="3" placeholder="Type your answer here"></textarea>
     </div>
   </section>
 
   <section data-sec="load">
     <span class="chan"><span class="num">CH 02</span></span>
-    <h2>Data overwhelm and Decision Fatigue</h2>
-    <p>Cognitive load theory (Sweller, 1988) applies as much to educators as it does to learners. We already reduce distraction and calibrate challenge for students; teachers would also work more effectively with a lighter cognitive load (Feldon, 2007). This actually raises a counterargument to the idea of an ambient assistant, because this new source of information might just add to the overwhelm, especially if it resides on a screen or is embedded in a pair of smart glasses.</p>
+    <h2>Data Overwhelm and Decision Fatigue</h2>
+    <p>Cognitive load theory (Sweller, 1988) applies as much to educators as it does to learners. We already reduce distraction and calibrate challenge for students; teachers would also work more effectively with a lighter cognitive load (Feldon, 2007). This actually raises a counterargument to the idea of an ambient classroom assistant, because this new source of information might just add to the overwhelm, especially if it resides on a screen or is embedded in a pair of smart glasses.</p>
     <p>However, if the assistant allows teachers to offload data management and memory work, they can remain focused on the task at hand. For example, if you have conferences or discussions with several students during a lesson and each is at a different level of understanding, an assistant with access to a rubric and your planning documentation could update records instantly and allow the educator to move freely between conversations, trusting that their interactions would be catalogued and preserved for when they had the time and energy to analyze them and adjust their planning.</p>
   </section>
 
   <section data-sec="layers">
     <span class="chan"><span class="num">CH 03</span></span>
-    <h2>Input layers</h2>
-    <p>Audio tracking with realtime AI analysis is already commonplace on virtual meetings, but there are other layers that could be included in the dataset for an ambient classroom assistant.</p>
+    <h2>Input Layers</h2>
+    <p>Audio tracking with real-time AI analysis is already commonplace on virtual meetings, but there are other layers that could be included in the dataset for an ambient classroom assistant.</p>
     <div class="layers">
       <div class="layer risk-high">
         <h3>Audio and speech</h3>
         <p>Talk-time ratios, questioning patterns, who has not spoken. Decibel-only is nearly free; transcription and tracking raise privacy concerns, so the source audio would need to be ephemeral.</p>
-        <div class="tags"><span class="tag">High privacy cost</span><span class="tag">Established</span></div>
+        <div class="tags"><span class="tag">High privacy cost</span><span class="tag">Easily trackable with current tech</span></div>
       </div>
       <div class="layer risk-low">
         <h3>Digital activity</h3>
         <p>Which resource is open, where responses were sent or not, how long a task actually took. This already exists in the systems schools have bought but is often fragmented across platforms and tools.</p>
-        <div class="tags"><span class="tag">Low privacy cost</span><span class="tag">In classrooms today</span></div>
+        <div class="tags"><span class="tag">Low privacy cost</span><span class="tag">Frequently tracked by current tech</span></div>
       </div>
       <div class="layer risk-low">
         <h3>Environment</h3>
         <p>Occupancy, temperature, air quality, light. No personal data at all, and off-the-shelf hardware. Dull on the surface but potentially useful if heat, humidity, lighting or other factors reach uncomfortable levels.</p>
-        <div class="tags"><span class="tag">Near-zero privacy cost</span><span class="tag">Here now</span></div>
+        <div class="tags"><span class="tag">Near-zero privacy cost</span><span class="tag">Easily trackable with current tech</span></div>
       </div>
       <div class="layer risk-high">
         <h3>Vision</h3>
@@ -1386,10 +1412,10 @@
   <section data-sec="trade">
     <span class="chan"><span class="num">CH 05</span></span>
     <h2>The Double-Edged Sword</h2>
-    <p>On-device processing would protect students from external surveillance, but the same isn&rsquo;t true for teachers, because the metadata is the surveillance. A system can discard every second of audio and still produce a permanent record of how long you talked, where you stood, and who you never got to. This data, which the teacher would use in their class, could also be seen by admins who could potentially use it to indirectly observe an educator&rsquo;s activities in their classroom.</p>
+    <p>On-device processing would protect students from external surveillance, but the same isn&rsquo;t true for teachers, because the metadata becomes the surveillance. A system can discard every second of audio and still produce a permanent record of how long you talked, where you stood, and which students you missed. This data, which the teacher would use in their class, could also be seen by admins who could potentially use it to indirectly observe an educator&rsquo;s activities in their classroom.</p>
     <div class="qq">
       <span class="qq-tag">Quick question</span>
-      <label class="qq-prompt" for="qq3">If you knew that your teaching was being tracked somehow, would this impact your teaching?</label>
+      <label class="qq-prompt" for="qq3">If you knew that your teaching was being tracked somehow, would this impact your practice? If so, how?</label>
       <textarea id="qq3" class="qq-input" rows="3" placeholder="Type your answer here"></textarea>
     </div>
   </section>
@@ -1423,7 +1449,7 @@
       </details>
     </div>
 
-    <p style="margin-top:18px"><strong>Please consider:</strong> Your actions were tracked autonomously, scored out of 100, and then displayed as though the result were a quantified fact about you. I invented those three dimensions and their formulas: they are subjective and drawn from a thin slice of data. That doesn&rsquo;t make them useless, but it raises real questions about how this kind of data gets used.</p>
+    <p style="margin-top:18px"><strong>Please consider:</strong> Your actions were tracked autonomously, scored out of 100, and then displayed as though the result were a quantified fact about you. I invented the dimensions, and they are drawn from a thin slice of data. That doesn&rsquo;t make them useless, but it does raise real questions about how this kind of data should be used.</p>
 
 
     <div class="qq">
@@ -1431,11 +1457,12 @@
       <label class="qq-prompt" for="qq4">Now that you&rsquo;ve experienced your own activities being tracked and quantified, how do you think students would react to this? Would it impact their behaviour as learners?</label>
       <textarea id="qq4" class="qq-input" rows="3" placeholder="Type your answer here"></textarea>
     </div>
+  </section>
 
-    <div class="turn">
-      <span class="label">Imagine this in a Classroom</span>
-      <p>Imagine this data for a reading you assigned, for each student and for the class as a whole. An ambient assistant could see which sections your whole class or individual students moved through quickly, maybe too quickly, and which ones they stayed with a little longer. It could alert teachers if certain thresholds weren&rsquo;t met or were exceeded.</p>
-    </div>
+  <section data-sec="classroom">
+    <span class="chan"><span class="num">CH 07</span></span>
+    <h2>Forecasting in a Real Classroom</h2>
+    <p>Imagine having this data for a reading you assigned, for each student and for the class as a whole. An ambient classroom assistant could see which sections your whole class or individual students moved through quickly, maybe too quickly, and which ones they stayed with a little longer. It could alert you if certain thresholds weren&rsquo;t met or were exceeded, and let you know when students appear ready to move on.</p>
 
     <div class="mock">
       <span class="label">Forecasted Mockup</span>
@@ -1500,20 +1527,21 @@
   </section>
 
   <section data-sec="caveat">
-    <span class="chan"><span class="num">CH 07</span></span>
+    <span class="chan"><span class="num">CH 08</span></span>
     <h2>Reflection: This is a forecast, <strong><u>not</u></strong> an endorsement</h2>
-    <p>I personally believe that some version of an always-on classroom assistant is coming, and sooner than most of us expect. In fact, based on the wide availability of the necessary technologies and existing analogs in other industries, I am confident that we&rsquo;ll see the first of these by the early 2030s.</p>
+    <p>I personally believe that some version of an ambient classroom assistant is coming, and sooner than most of us expect. In fact, based on the wide availability of the necessary technologies and existing analogs in other industries, I am confident that we&rsquo;ll see the first of these by the early 2030s.</p>
     <p>I am much less confident it will be entirely good for education. I would welcome some aspects of this technology in my son&rsquo;s Grade 6 classroom tomorrow, but others I would question or even resist strongly. The decision would come down to how the data is interpreted, shared, and ultimately used.</p>
-    <p>Even though Ambient Education Assistants are still a few years away, I strongly believe that the best time to interrogate the potential impacts of this technology is now, while its shape is undecided. Hopefully educators have a strong voice at the table when these do arrive, so their design and their impact are as positive as possible.</p>
+    <p>Even though ambient classroom assistants are still a few years away, I strongly believe that the best time to interrogate the potential impacts of this technology is now, while its shape is undecided. Hopefully educators have a strong voice at the table when these do arrive, so their design and their impact are as positive as possible.</p>
   </section>
 
   <section data-sec="qa">
-    <span class="chan"><span class="num">CH 08</span></span>
+    <span class="chan"><span class="num">CH 09</span></span>
     <h2>Quick Questions &amp; Review</h2>
     <p>Here are your answers to the quick questions above. You may want to pick the one(s) that you find the most compelling and paste them into a comment on <a href="https://blogs.ubc.ca/etec523/" id="blog-link">the blog post</a> as a starting point for a reflection on this forecast.</p>
     <ol class="qa-list" id="qa-list"></ol>
     <p class="qa-note">Your answers live only in this tab. Nothing is saved or sent anywhere.</p>
-    <p class="thanks">Thank you for reading!</p>
+    <p>I&rsquo;m very eager to hear your thoughts on this concept. If you can&rsquo;t pick, I&rsquo;m most interested in your answer to the <a href="#qq3">Chapter 5 Quick Question</a> on how surveillance would impact your practice.</p>
+    <p class="thanks">Thank you for reading and for engaging!</p>
   </section>
 
   <section data-sec="refs" class="refs">
@@ -1754,6 +1782,19 @@
 
     document.addEventListener('click', function () { if (tracking) { taps++; events++; } });
 
+    // video plays: a press on a video's play button, logged only while tracking is on
+    var VIDEOS = [
+      { id: 'r5-t9DnqLnI', name: 'the ambient intelligence explainer', short: 'Explainer video (opening)' },
+      { id: 'mPpnwg-BWZY', name: 'the AI scribe demo', short: 'AI scribe demo (CH 01)' }
+    ];
+    var played = {};
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('.video-play');
+      if (!btn || !tracking) { return; }
+      var box = btn.closest('.video[data-yt]');
+      if (box) { played[box.dataset.yt] = true; }
+    }, true);
+
     document.addEventListener('visibilitychange', function () {
       if (!tracking) { return; }
       if (document.hidden) { awaySince = Date.now(); tickDwell(); }
@@ -1948,6 +1989,18 @@
         out.push({ obs: fmt(d) + ' on the tracking notice.',
           inf: 'Cautious reader: you stopped to read the fine print before carrying on.' });
       }
+      var nPlayed = VIDEOS.filter(function (v) { return played[v.id]; });
+      if (nPlayed.length === VIDEOS.length) {
+        out.push({ obs: 'Played both videos.',
+          inf: 'Engaged with media. Scored as high interest.' });
+      } else if (nPlayed.length === 0) {
+        out.push({ obs: 'Neither video was played.',
+          inf: 'Flagged as skipped content. You may have watched them on an earlier visit, but a session-only tracker like this one has no way to know that.' });
+      } else {
+        var missed = VIDEOS.filter(function (v) { return !played[v.id]; })[0];
+        out.push({ obs: 'Played one video; skipped ' + missed.name + '.',
+          inf: 'Partial engagement with media. If you saw it on an earlier visit, this page would not know.' });
+      }
       if (top && (dwell[top.k] || 0) > 2000) {
         out.push({ obs: 'Most time spent on ' + sectionName(top.k) + ' (' + fmt(dwell[top.k] || 0) + ').',
           inf: 'Primary interest: ' + INTEREST[top.k] + '.' });
@@ -2034,6 +2087,7 @@
       html += row('Time on the privacy argument', fmt(dwell.trade || 0));
       html += row('Time away in another app', awayMs > 1500 ? fmt(awayMs) : 'none');
       html += row('Taps', taps);
+      VIDEOS.forEach(function (v) { html += row(v.short, played[v.id] ? 'played' : 'not played'); });
       if (pausedTotal() > 0) {
         html += row('Time with tracking switched off', fmt(pausedTotal()) + (tracking ? '' : ' (still off)'));
       }
