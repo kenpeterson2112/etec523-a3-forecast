@@ -1157,6 +1157,46 @@
   details.raw summary::-webkit-details-marker { color: var(--sky); }
   .metric .v { color: var(--sky); }
 
+  /* interpretations: observed -> inferred */
+  .interp {
+    padding: 16px;
+    border-top: 1px solid rgba(var(--violet-rgb), .3);
+    background: linear-gradient(160deg, rgba(var(--violet-rgb), .16), rgba(var(--gold-rgb), .08));
+  }
+  .interp .label {
+    display: block; margin-bottom: 12px;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--violet);
+  }
+  .interp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; counter-reset: interp; }
+  .interp-list li {
+    counter-increment: interp;
+    position: relative;
+    padding: 11px 12px 12px 42px;
+    border-radius: 10px;
+    background: rgba(8, 16, 25, .55);
+    border: 1px solid rgba(255, 255, 255, .06);
+  }
+  .interp-list li::before {
+    content: counter(interp);
+    position: absolute; left: 12px; top: 11px;
+    width: 20px; height: 20px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: var(--mono); font-size: 11px; font-weight: 700;
+    color: var(--ground); background: linear-gradient(135deg, var(--violet), var(--gold));
+  }
+  .i-obs, .i-inf { display: block; }
+  .i-obs { font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--ink-2); }
+  .i-obs::before { content: "Observed  "; color: var(--sky); letter-spacing: .1em; text-transform: uppercase; font-size: 10px; }
+  .i-inf { margin-top: 5px; font-size: 15.5px; line-height: 1.45; color: var(--ink); }
+  .i-inf::before {
+    content: "Inferred"; display: inline-block; margin-right: 7px; padding: 1px 7px; border-radius: 999px; vertical-align: 2px;
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ground); background: var(--gold);
+  }
+  .i-inf a { color: var(--violet); font-family: var(--mono); font-size: 12px; }
+  .interp-note { margin: 12px 0 0; font-family: var(--mono); font-size: 11px; line-height: 1.5; color: var(--muted); }
+
   /* review list + mockup */
   .qa-list li { border-radius: 12px; border-color: rgba(var(--mint-rgb), .2); background: linear-gradient(170deg, rgba(var(--mint-rgb), .06), var(--panel) 55%); }
   .qa-list .qa-q { color: var(--mint); }
@@ -1281,7 +1321,7 @@
           <figcaption>Example of raw visual data and the resulting analytical output. Figure from Ahuja et al. (2019).</figcaption>
         </figure>
         <p>This layer could provide extremely useful data but would certainly raise serious questions about privacy and surveillance.</p>
-        <div class="tags"><span class="tag">Highest privacy cost</span><span class="tag">Research only</span></div>
+        <div class="tags"><span class="tag">Highest privacy concern</span><span class="tag">Prototypes only</span></div>
       </div>
     </div>
     <div class="qq">
@@ -1336,18 +1376,15 @@
           <span><i class="swatch" style="background:rgba(255,255,255,.8)"></i>Dwelled</span>
         </div>
       </div>
-      <div class="nudge">
-        <span class="label">Suggested</span>
-        <p id="nudge">Keep reading.</p>
+      <div class="interp">
+        <span class="label">Interpretations</span>
+        <ol class="interp-list" id="interp"><li><span class="i-obs">Still reading.</span></li></ol>
+        <p class="interp-note">Each line pairs something the page measured with a conclusion it drew from it. The measurements are real. The conclusions are guesses.</p>
       </div>
       <details class="raw">
         <summary>Raw signals</summary>
         <div class="metrics" id="metrics"></div>
       </details>
-      <div class="inference">
-        <span class="label">Derived</span>
-        <p id="inference">Still reading.</p>
-      </div>
     </div>
 
     <p style="margin-top:18px"><strong>Please consider:</strong> Your actions were tracked autonomously, scored out of 100, and then displayed as though the result were a quantified fact about you. I invented those three dimensions and their formulas: they are subjective and drawn from a thin slice of data. That doesn&rsquo;t make them useless, but it raises real questions about how this kind of data gets used.</p>
@@ -1825,40 +1862,87 @@
       }).join('');
     }
 
-    function renderNudge() {
-      var el = document.getElementById('nudge');
-      if (!el) { return; }
+    // what each chapter says about a reader who lingers there
+    var INTEREST = {
+      analogs: 'how other professions already use this',
+      load: 'the teacher’s cognitive load',
+      layers: 'what a classroom could sense',
+      when: 'the barriers to adoption',
+      trade: 'the risk to teachers'
+    };
 
+    function sectionName(k) { return SECTION_META[k].label.replace(/^\d+\s/, ''); }
+
+    // Builds up to three observed -> inferred pairs, strongest signal first.
+    function interpretations() {
+      var out = [];
+      var d = dwell.disclosure || 0;
       var scored = MAP_ORDER.map(function (k) { return { k: k, t: intensity(k) }; });
-      var skimmed = scored.filter(function (x) { return x.t < 0.33; })
-        .sort(function (a, b) { return a.t - b.t; });
-      var read = scored.filter(function (x) { return x.t >= 0.8; });
+      var byT = scored.slice().sort(function (x, y) { return y.t - x.t; });
+      var top = byT[0];
+      var low = byT[byT.length - 1];
 
-      // what to send them back to, in order of what I actually want read
-      var priority = ['trade', 'load', 'layers', 'analogs', 'when'];
-      var pick = null;
-      for (var i = 0; i < priority.length; i++) {
-        var cand = scored.filter(function (x) { return x.k === priority[i]; })[0];
-        if (cand && cand.t < 0.8) { pick = cand; break; }
+      if (pausedTotal() > 0) {
+        out.push({ obs: 'Tracking switched off for ' + fmt(pausedTotal()) + '.',
+          inf: 'Privacy-conscious reader. Most ambient systems never offer that button, and the ones that do rarely put it where you would find it.' });
       }
+      if (d < 4000 && pausedTotal() === 0) {
+        out.push({ obs: fmt(d) + ' on the notice that this page was watching.',
+          inf: 'Consent assumed. You kept reading, which is how most ambient systems treat consent.' });
+      } else if (d > 10000) {
+        out.push({ obs: fmt(d) + ' on the tracking notice.',
+          inf: 'Cautious reader: you stopped to read the fine print before carrying on.' });
+      }
+      if (top && (dwell[top.k] || 0) > 2000) {
+        out.push({ obs: 'Most time spent on ' + sectionName(top.k) + ' (' + fmt(dwell[top.k] || 0) + ').',
+          inf: 'Primary interest: ' + INTEREST[top.k] + '.' });
+      }
+      if (low && low.t < 0.33 && (!top || low.k !== top.k)) {
+        out.push({ obs: 'Moved quickly through ' + sectionName(low.k) + '.',
+          inf: 'Flagged as low engagement.', link: low.k });
+      }
+      if (awayMs > 5000) {
+        out.push({ obs: fmt(awayMs) + ' in another tab or app.',
+          inf: 'Logged as distraction, even if you were looking something up.' });
+      }
+      if (reversals >= 3) {
+        out.push({ obs: 'Scrolled back up ' + reversals + ' times.',
+          inf: 'Scored as re-reading, a sign of deeper attention.' });
+      }
+      if (fastSkims > 5) {
+        out.push({ obs: fastSkims + ' fast-scroll bursts.',
+          inf: 'Scored as skimming.' });
+      }
+      if (!out.length) {
+        out.push({ obs: 'Roughly even time across the chapters.',
+          inf: 'No strong signal yet. A system like this would keep watching until it had one.' });
+      }
+      return out.slice(0, 3);
+    }
 
-      var msg;
-      if (skimmed.length === 0 && read.length >= 4) {
-        msg = 'You actually read the whole thing, which almost nobody does. Nothing to send you back to, so instead: the part I would most like to be wrong about is the double-edged sword in section 05.';
-      } else if (skimmed.length === 0) {
-        msg = 'Nothing obviously skipped. If you have another minute, ' + SECTION_META[(pick || scored[0]).k].pitch + '.';
-      } else {
-        var worst = SECTION_META[skimmed[0].k].label.replace(/^\d+\s/, '');
-        msg = 'Looks like you moved quickly through ' + worst + '. No judgement, I skim too. ';
-        if (pick && pick.k !== skimmed[0].k) {
-          msg += 'But if you go back to one thing, make it ' + SECTION_META[pick.k].pitch + '.';
-        } else if (skimmed.length > 1) {
-          msg += 'Same for ' + SECTION_META[skimmed[1].k].label.replace(/^\d+\s/, '') + '. Either is worth two minutes.';
-        } else {
-          msg += 'Worth two minutes if you have them.';
+    function renderInterp() {
+      var el = document.getElementById('interp');
+      if (!el) { return; }
+      el.innerHTML = '';
+      interpretations().forEach(function (it) {
+        var li = document.createElement('li');
+        var o = document.createElement('span');
+        o.className = 'i-obs';
+        o.textContent = it.obs;
+        var f = document.createElement('span');
+        f.className = 'i-inf';
+        f.textContent = it.inf;
+        if (it.link) {
+          var a = document.createElement('a');
+          a.href = '#' + it.link;
+          a.textContent = 'Go back';
+          f.appendChild(document.createTextNode(' '));
+          f.appendChild(a);
         }
-      }
-      el.textContent = msg;
+        li.appendChild(o);
+        li.appendChild(f);
+        el.appendChild(li);
+      });
     }
 
     function renderMeters() {
@@ -1878,7 +1962,7 @@
       tickDwell();
       renderMeters();
       renderMap();
-      renderNudge();
+      renderInterp();
       var box = document.getElementById('metrics');
       if (!box) { return; }
 
@@ -1901,31 +1985,6 @@
       html += row('Read at', now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }));
       box.innerHTML = html;
 
-      document.getElementById('inference').textContent = infer();
-    }
-
-    function infer() {
-      var d = dwell.disclosure || 0;
-      var trade = dwell.trade || 0;
-      var when = dwell.when || 0;
-      var layers = dwell.layers || 0;
-
-      if (pausedTotal() > 0) {
-        return 'You switched the tracking off for ' + fmt(pausedTotal()) + '. Most ambient systems never offer that button, and the ones that do rarely put it where you will find it.';
-      }
-      if (d < 4000) {
-        return 'You spent ' + fmt(d) + ' on the notice telling you this page was watching, and then kept reading anyway. That is the entire consent model for ambient technology, demonstrated on yourself.';
-      }
-      if (when > trade * 1.4) {
-        return 'You lingered on the bottlenecks and moved quickly through the privacy argument. Reading you as someone who has accepted that this is coming and wants to know how, not whether.';
-      }
-      if (trade > when * 1.4) {
-        return 'You spent longer on what this costs teachers than on what stands in its way. Reading you as someone with a stake in the room rather than in the roadmap.';
-      }
-      if (layers > trade && layers > when) {
-        return 'Your attention went to what a room could sense. Reading you as a builder rather than a critic, which is a useful disposition and also exactly how this gets built without anyone asking whether it should.';
-      }
-      return 'Even attention across the argument. No strong signal, which is itself a finding: a system like this would keep watching until it had one.';
     }
 
     window.addEventListener('pagehide', function () { tickDwell(); });
