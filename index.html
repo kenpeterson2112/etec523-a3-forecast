@@ -297,7 +297,8 @@
   /* ---------- vision layer figure ---------- */
 
   .layer-fig { margin: 2px 0; }
-  .layer-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #000; }
+  .layer-fig img { display: block; width: 100%; max-width: 230px; height: auto; margin: 0 auto; border: 1px solid var(--line); background: #000; }
+  .layer-fig figcaption { text-align: center; }
   .layer-fig figcaption { margin-top: 6px; font-family: var(--mono); font-size: 10px; letter-spacing: .04em; line-height: 1.5; color: var(--muted); }
 
   /* ---------- forecasted mockup (smart-glasses view) ---------- */
@@ -1442,11 +1443,22 @@
     resumeBtn.addEventListener('click', function (e) { e.stopPropagation(); setTracking(true); });
 
     if ('IntersectionObserver' in window) {
+      // A section counts as "in view" when 35% of it is visible OR it fills
+      // 35% of the screen. The second rule matters for sections taller than
+      // the screen, which could otherwise never reach 35% of their own height.
+      function inView(e) {
+        if (!e.isIntersecting) { return false; }
+        var vh = (e.rootBounds && e.rootBounds.height) || window.innerHeight;
+        return e.intersectionRatio >= 0.35 || e.intersectionRect.height >= vh * 0.35;
+      }
+      var steps = [];
+      for (var i = 0; i <= 20; i++) { steps.push(i / 20); }
       var io = new IntersectionObserver(function (entries) {
         var now = Date.now();
         entries.forEach(function (e) {
           var k = e.target.dataset.sec;
-          if (e.isIntersecting) {
+          if (inView(e)) {
+            if (visible[k]) { return; }
             visible[k] = { t: now };
             if (tracking) { events++; }
             if (k === 'reveal' && !revealSeen) {
@@ -1459,7 +1471,7 @@
             visible[k] = null;
           }
         });
-      }, { threshold: 0.35 });
+      }, { threshold: steps });
       secs.forEach(function (el) { io.observe(el); });
     }
 
