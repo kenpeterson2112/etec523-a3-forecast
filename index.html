@@ -1441,7 +1441,7 @@
       <div class="interp">
         <span class="label">Interpretations</span>
         <ol class="interp-list" id="interp"><li><span class="i-obs">Still reading.</span></li></ol>
-        <p class="interp-note">Each line pairs something the page measured with a conclusion it drew from it. The measurements are real. The conclusions are guesses.</p>
+        <p class="interp-note">Each line pairs something the page measured with a conclusion it drew from it. The measurements are real but the conclusions are guesses.</p>
       </div>
       <details class="raw">
         <summary>Raw signals</summary>
@@ -1984,10 +1984,10 @@
       }
       if (d < 4000 && pausedTotal() === 0) {
         out.push({ obs: fmt(d) + ' on the notice that this page was watching.',
-          inf: 'Consent assumed. You kept reading, which is how most ambient systems treat consent.' });
+          inf: 'Consent was assumed and you kept reading, which is how most ambient systems treat consent.' });
       } else if (d > 10000) {
         out.push({ obs: fmt(d) + ' on the tracking notice.',
-          inf: 'Cautious reader: you stopped to read the fine print before carrying on.' });
+          inf: 'Cautious reader: you stopped to read the fine print before carrying on. Great!' });
       }
       var nPlayed = VIDEOS.filter(function (v) { return played[v.id]; });
       if (nPlayed.length === VIDEOS.length) {
@@ -1995,11 +1995,11 @@
           inf: 'Engaged with media. Scored as high interest.' });
       } else if (nPlayed.length === 0) {
         out.push({ obs: 'Neither video was played.',
-          inf: 'Flagged as skipped content. You may have watched them on an earlier visit, but a session-only tracker like this one has no way to know that.' });
+          inf: 'Flagged as skipped content. You may have watched them on an earlier visit, but a session-only tracker like this one has no way to know that and would flag it as low engagement.' });
       } else {
         var missed = VIDEOS.filter(function (v) { return !played[v.id]; })[0];
         out.push({ obs: 'Played one video; skipped ' + missed.name + '.',
-          inf: 'Partial engagement with media. If you saw it on an earlier visit, this page would not know.' });
+          inf: 'Partial engagement with media. If you saw it on an earlier visit, this page would have no way of knowing.' });
       }
       if (top && (dwell[top.k] || 0) > 2000) {
         out.push({ obs: 'Most time spent on ' + sectionName(top.k) + ' (' + fmt(dwell[top.k] || 0) + ').',
@@ -2011,7 +2011,7 @@
       }
       if (awayMs > 5000) {
         out.push({ obs: fmt(awayMs) + ' in another tab or app.',
-          inf: 'Logged as distraction, even if you were looking something up.' });
+          inf: 'Logged as distraction, even if you were looking something up or just multi-tasking.' });
       }
       if (reversals >= 3) {
         out.push({ obs: 'Scrolled back up ' + reversals + ' times.',
@@ -2019,7 +2019,7 @@
       }
       if (fastSkims > 5) {
         out.push({ obs: fastSkims + ' fast-scroll bursts.',
-          inf: 'Scored as skimming.' });
+          inf: 'Scored as skimming. An unfair assessment if you\u2019ve re-opened this page and wanted to pick up where you left off.' });
       }
       if (!out.length) {
         out.push({ obs: 'Roughly even time across the chapters.',
