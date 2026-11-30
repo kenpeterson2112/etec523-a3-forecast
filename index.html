@@ -1754,6 +1754,19 @@
 
     document.addEventListener('click', function () { if (tracking) { taps++; events++; } });
 
+    // video plays: a press on a video's play button, logged only while tracking is on
+    var VIDEOS = [
+      { id: 'r5-t9DnqLnI', name: 'the ambient intelligence explainer', short: 'Explainer video (opening)' },
+      { id: 'mPpnwg-BWZY', name: 'the AI scribe demo', short: 'AI scribe demo (CH 01)' }
+    ];
+    var played = {};
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('.video-play');
+      if (!btn || !tracking) { return; }
+      var box = btn.closest('.video[data-yt]');
+      if (box) { played[box.dataset.yt] = true; }
+    }, true);
+
     document.addEventListener('visibilitychange', function () {
       if (!tracking) { return; }
       if (document.hidden) { awaySince = Date.now(); tickDwell(); }
@@ -1948,6 +1961,18 @@
         out.push({ obs: fmt(d) + ' on the tracking notice.',
           inf: 'Cautious reader: you stopped to read the fine print before carrying on.' });
       }
+      var nPlayed = VIDEOS.filter(function (v) { return played[v.id]; });
+      if (nPlayed.length === VIDEOS.length) {
+        out.push({ obs: 'Played both videos.',
+          inf: 'Engaged with media. Scored as high interest.' });
+      } else if (nPlayed.length === 0) {
+        out.push({ obs: 'Neither video was played.',
+          inf: 'Flagged as skipped content. You may have watched them on an earlier visit, but a session-only tracker like this one has no way to know that.' });
+      } else {
+        var missed = VIDEOS.filter(function (v) { return !played[v.id]; })[0];
+        out.push({ obs: 'Played one video; skipped ' + missed.name + '.',
+          inf: 'Partial engagement with media. If you saw it on an earlier visit, this page would not know.' });
+      }
       if (top && (dwell[top.k] || 0) > 2000) {
         out.push({ obs: 'Most time spent on ' + sectionName(top.k) + ' (' + fmt(dwell[top.k] || 0) + ').',
           inf: 'Primary interest: ' + INTEREST[top.k] + '.' });
@@ -2034,6 +2059,7 @@
       html += row('Time on the privacy argument', fmt(dwell.trade || 0));
       html += row('Time away in another app', awayMs > 1500 ? fmt(awayMs) : 'none');
       html += row('Taps', taps);
+      VIDEOS.forEach(function (v) { html += row(v.short, played[v.id] ? 'played' : 'not played'); });
       if (pausedTotal() > 0) {
         html += row('Time with tracking switched off', fmt(pausedTotal()) + (tracking ? '' : ' (still off)'));
       }
